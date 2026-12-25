@@ -29,8 +29,31 @@ Mozcの設定画面からローマ字テーブル→編集→インポートで�
 
 ~~~
 % stack build
-% stack exec nlod > nlod.txt
+% LC_ALL=C.UTF-8 stack exec nlod > nlod.txt
 ~~~
+
+ロケールの文字コードがUTF-8ではない環境では、
+標準出力に日本語を書き込めずに異常終了します。
+そのため`LC_ALL=C.UTF-8`を指定しています。
+
+# 生成物の保存場所
+
+生成したテキストファイルはこのリポジトリではなく、
+[ncaq/dotfiles](https://github.com/ncaq/dotfiles)の
+[mozc/nlod.txt](https://github.com/ncaq/dotfiles/blob/master/mozc/nlod.txt)
+にコミットしています。
+生成物の変更の差分は、
+[mozc/nlod.txtのコミット履歴](https://github.com/ncaq/dotfiles/commits/master/mozc/nlod.txt)
+で確認できます。
+
+ダウンロード用の<https://cdn.ncaq.net/nlod.txt>は、
+<https://raw.githubusercontent.com/ncaq/dotfiles/master/mozc/nlod.txt>
+へのリダイレクトです。
+リダイレクトは[ncaq/infra.ncaq.net](https://github.com/ncaq/infra.ncaq.net)の`cloudflare/cdn.tf`で定義しています。
+
+このリポジトリのローマ字テーブルを変更した時は、
+上記のビルド方法で生成した`nlod.txt`でdotfilesの`mozc/nlod.txt`を上書きしてコミットしてください。
+自動では同期されません。
 
 # JLODからの変更点
 
